@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Larian Thread — Entry 44</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0e0e0e;
+      --surface: #141414;
+      --surface2: #1a1a1a;
+      --border: #2a2a2a;
+      --border-accent: #3d3d3d;
+      --text-primary: #e8e4dc;
+      --text-secondary: #8c8880;
+      --text-muted: #5a5652;
+      --accent: #c8a96e;
+      --accent-dim: #7a6540;
+      --red: #c0392b;
+      --red-dim: #5c1a13;
+      --green: #4a7c59;
+      --mono: 'IBM Plex Mono', monospace;
+      --serif: 'Newsreader', Georgia, serif;
+      --display: 'Bebas Neue', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    /* Noise grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.4;
+    }
+
+    /* ─── SITE HEADER ─────────────────────────────── */
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .site-header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+    }
+
+    .site-logo {
+      font-family: var(--display);
+      font-size: 1.4rem;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .site-nav {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .site-nav a {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .site-nav a:hover { color: var(--text-primary); }
+
+    .header-tag {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--accent-dim);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--accent-dim);
+      padding: 2px 8px;
+      border-radius: 2px;
+    }
+
+    /* ─── BREADCRUMB ──────────────────────────────── */
+    .breadcrumb {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 2rem 0;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .breadcrumb span { color: var(--border-accent); margin: 0 0.4rem; }
+
+    /* ─── LAYOUT ──────────────────────────────────── */
+    .layout {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    /* ─── MAIN ARTICLE ────────────────────────────── */
+    .article-header {
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .entry-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .entry-label::before {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1.article-title {
+      font-family: var(--display);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      margin-bottom: 1.4rem;
+    }
+
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.2rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .article-meta .author {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .article-meta .author span {
+      color: var(--accent);
+    }
+
+    .article-meta .dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--border-accent);
+    }
+
+    .meta-action {
+      margin-left: auto;
+      display: flex;
+      gap: 1rem;
+    }
+
+    .meta-action a {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .meta-action a:hover { color: var(--accent); }
+
+    /* ─── ARTICLE BODY ────────────────────────────── */
+    .article-body {
+      animation: fadeUp 0.6s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .article-body p {
+      color: var(--text-primary);
+      margin-bottom: 1.4rem;
+      font-weight: 300;
+      font-size: 1.05rem;
+    }
+
+    .article-body p strong {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Section headings */
+    .article-body h2 {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 2.8rem 0 1rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .article-body h2 .num {
+      color: var(--text-muted);
+    }
+
+    /* Alert / callout block */
+    .callout {
+      border-left: 3px solid var(--accent);
+      background: var(--surface);
+      padding: 1.2rem 1.5rem;
+      margin: 2rem 0;
+      font-style: italic;
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .callout.warning {
+      border-left-color: var(--red);
+      background: rgba(192, 57, 43, 0.06);
+    }
+
+    /* Link block */
+    .link-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1rem 1.2rem;
+      margin: 1.5rem 0;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .link-block .link-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .link-block a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .link-block .removed {
+      color: var(--red);
+      text-decoration: line-through;
+    }
+
+    /* Closing signature */
+    .signature {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .signature .sig-name {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .signature .sig-role {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .signature .sig-quote {
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 0.8rem;
+      padding-left: 1rem;
+      border-left: 2px solid var(--border-accent);
+    }
+
+    /* ─── COMMENTS ────────────────────────────────── */
+    .comments-section {
+      margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .comments-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .comments-header h3 {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .comments-header .count {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--text-muted);
+    }
+
+    .comments-header .sort {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .comment {
+      padding: 1.4rem 0;
+      border-bottom: 1px solid var(--border);
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .comment:last-child { border-bottom: none; }
+
+    .comment-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .comment-author {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .comment-author.reply-author {
+      color: var(--text-secondary);
+    }
+
+    .comment-date {
+      font-family: var(--mono);
+      font-size: 0.63rem;
+      color: var(--text-muted);
+    }
+
+    .comment-body {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      font-weight: 300;
+      line-height: 1.65;
+    }
+
+    .comment-body .mention {
+      color: var(--accent-dim);
+      font-style: italic;
+    }
+
+    .comment-actions {
+      margin-top: 0.5rem;
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .comment-actions button {
+      background: none;
+      border: none;
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.2s;
+      padding: 0;
+    }
+
+    .comment-actions button:hover { color: var(--text-secondary); }
+
+    /* ─── SIDEBAR ─────────────────────────────────── */
+    .sidebar {
+      position: sticky;
+      top: 72px;
+    }
+
+    .sidebar-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sidebar-block h4 {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-stat {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+    }
+
+    .sidebar-stat:last-child { border-bottom: none; }
+
+    .sidebar-stat .label { color: var(--text-muted); }
+    .sidebar-stat .value { color: var(--text-primary); font-weight: 500; }
+    .sidebar-stat .value.live {
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .sidebar-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .sidebar-tag {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      cursor: default;
+      transition: all 0.2s;
+    }
+
+    .sidebar-tag:hover {
+      border-color: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .related-entry {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .related-entry:last-child { border-bottom: none; }
+
+    .related-entry .re-title {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      margin-bottom: 0.25rem;
+      font-style: italic;
+    }
+
+    .related-entry .re-meta {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      color: var(--text-muted);
+    }
+
+    .disclaimer {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      padding: 1.2rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      letter-spacing: 0.02em;
+    }
+
+    /* ─── FOOTER ──────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: var(--display);
+      font-size: 1.1rem;
+      letter-spacing: 0.12em;
+      color: var(--accent-dim);
+    }
+
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-tagline {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ─── RESPONSIVE ──────────────────────────────── */
+    @media (max-width: 800px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .sidebar {
+        position: static;
+      }
+      .site-nav { display: none; }
+      .meta-action { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SITE HEADER -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-logo" href="#">THE LARIAN THREAD</a>
+      <nav>
+        <ul class="site-nav">
+          <li><a href="#">Investigations</a></li>
+          <li><a href="#">OSINT Reports</a></li>
+          <li><a href="#">Archive</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Submit Tip</a></li>
+        </ul>
+      </nav>
+      <span class="header-tag">Independent · Unfiltered · Unafraid</span>
+    </div>
+  </header>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    Home <span>›</span> Investigations <span>›</span> After Dark Stories <span>›</span> Entry 44
+  </div>
+
+  <!-- LAYOUT -->
+  <div class="layout">
+
+    <!-- MAIN CONTENT -->
+    <main>
+      <div class="article-header">
+        <div class="entry-label">Entry 44 &nbsp;—&nbsp; June 3rd, 2032</div>
+        <h1 class="article-title">After Dark Stories podcast sudden cancellation; is it connected to the last call they received — or is there more to it?</h1>
+        <div class="article-meta">
+          <span class="author">Posted by: <span>Cur1ous_92</span></span>
+          <span class="dot"></span>
+          <span>OSINT Head of Operation</span>
+          <span class="dot"></span>
+          <span>14 comments</span>
+          <span class="dot"></span>
+          <span>Share</span>
+          <span class="dot"></span>
+          <span>Bookmark</span>
+        </div>
+      </div>
+
+      <div class="article-body">
+
+        <p>If you were tuned in to <em>After Dark Stories</em> last month, you already know what happened. If you weren't — catch up, because this one matters.</p>
+
+        <p>Host Neliel Duzurvach and producer Andrew Collins signed off mid-session on what was shaping up to be one of the most talked-about broadcasts the show had ever done. An anonymous caller phoned in during the Flux segment, claimed to have intel, dropped the word <em>cannibal</em>, then abruptly changed his entire register and signed off. Two minutes later, the show was over. No explanation. No follow-up post. Nothing.</p>
+
+        <p>The show has since been pulled from all platforms. Upcoming episodes cancelled with no statement from either host or producer. The official account has been silent.</p>
+
+        <p>So. Let's get into it.</p>
+
+        <!-- SECTION 1 -->
+        <h2><span class="num">01.</span> Neliel has been spotted in New York, USA</h2>
+
+        <p>Multiple accounts across different platforms have reported sightings of Neliel in New York City over the past week. No confirmation from her end — her personal accounts have been inactive since the night of the broadcast. The prevailing theory in most OSINT circles right now is that she has been brought in by the FBI, either as a witness or as a consultant.</p>
+
+        <p>Given the subject matter of her last session — a West Larian government operative with alleged ties to mass disappearances — this is not a stretch. Whether she went willingly is a different question.</p>
+
+        <!-- SECTION 2 -->
+        <h2><span class="num">02.</span> Andy Collins has gone completely dark</h2>
+
+        <p>No posts. No activity. His professional portfolio page for his Sound Engineer work is still up, and his card has been used — but beyond that, nothing. No digital footprint to speak of. A growing number of investigators on this forum believe Andy has been <em>neutralized</em>, as some brave sleuths went out their way to reach his landlord. The landlord said Andy left his apartment and his belongings behind.</p>
+
+        <p>That word gets thrown around a lot in these spaces, I know. But the total and sudden absence of someone who was actively moderating a live chat just days ago is worth taking seriously. People don't just vanish from the internet overnight. Not without help.</p>
+
+        <!-- SECTION 3 -->
+        <h2><span class="num">03.</span> Counter-theory: Andy is still out there</h2>
+
+        <p>Not everyone agrees with the neutralization read. A vocal group of investigators believe Andy is still active — posting anonymously or under an alias, deliberately keeping a low profile while continuing to push awareness of what happened. The government censorship angle is being taken seriously here. If the broadcast was shut down from the outside, Andy would know. And Andy seems like someone who would not stay quiet about it.</p>
+
+        <div class="callout">
+          Watch the anonymous threads. Watch the ones that know just a little too much about the technical side of podcast production.
+        </div>
+
+        <!-- SECTION 4 -->
+        <h2><span class="num">04.</span> Who was the caller? Local nutjob — or genuine sleuth?</h2>
+
+        <p>This is where the community is split down the middle.</p>
+
+        <p>On one side: the caller displayed textbook signs of someone unreliable. Fragmented speech, erratic breathing, the sudden personality shift at the end, the mention of medication. Easy to dismiss.</p>
+
+        <p>On the other side: he knew about Krutarsk. He connected Flux to the disappearances before most mainstream coverage had even made that link. And he called a live broadcast. Not a tip line, not an email — a <em>live broadcast</em>, knowing it would be heard in real time.</p>
+
+        <p>That is either the behavior of someone completely unhinged, or someone who wanted a public record of what they were saying.</p>
+
+        <!-- GBI THREAD WATCH -->
+        <h2>GBI Thread Watch</h2>
+
+        <p>Someone has been posting frantic threads over on r/GBI — the Geddit Bureau of Investigation — regarding Andy's alleged online alias. The threads keep getting removed. New ones keep appearing. Whoever is posting them either does not care about being traced or genuinely believes the information is urgent enough to keep pushing out.</p>
+
+        <div class="link-block">
+          <div class="link-label">External Link</div>
+          Link to the current active thread: <span class="removed">[removed]</span>
+        </div>
+        <div class="link-block">
+          <div class="link-label">Archive</div>
+          Archived version: <a href="#">[see pinned comment below]</a>
+        </div>
+
+        <!-- CLOSING SECTION -->
+        <h2>The question nobody is asking loudly enough</h2>
+
+        <p>We have spent considerable time theorizing about Nel, about Andy, about the mysterious caller and his mental state and his so-called receipts.</p>
+
+        <p>But consider this.</p>
+
+        <p>Flux is described as an operative. Someone trained to move without being seen. Someone who has allegedly existed for years as nothing more than a name and a rumor. A man with no confirmed face, no confirmed identity, no confirmed location.</p>
+
+        <p>A man who, if he wanted to make himself known, would know exactly how to do it in a way that could not be immediately taken seriously.</p>
+
+        <div class="callout warning">
+          Are we genuinely not considering that the caller was Flux himself?
+        </div>
+
+        <p>I will leave that there.</p>
+
+        <!-- SIGNATURE -->
+        <div class="signature">
+          <div class="sig-name">— Cur1ous_92</div>
+          <div class="sig-role">OSINT Head of Operation &nbsp;|&nbsp; The Larian Thread</div>
+          <div class="sig-quote">"The information exists. It always exists. The question is who gets to it first."</div>
+        </div>
+
+        <!-- COMMENTS -->
+        <div class="comments-section">
+          <div class="comments-header">
+            <h3>Comments</h3>
+            <span class="count">14 total</span>
+            <span class="sort">Sort by: Newest</span>
+          </div>
+
+          <div class="comment">
+            <div class="comment-meta">
+              <span class="comment-author">tr4ck3r_west</span>
+              <span class="comment-date">June 3rd, 2032 &nbsp;|&nbsp; 11:42 PM</span>
+            </div>
+            <div class="comment-body">
+              The Krutarsk detail is what gets me. That's not public knowledge. That's never been public knowledge.
+            </div>
+            <div class="comment-actions">
+              <button>Reply</button>
+              <button>Flag</button>
+            </div>
+          </div>
+
+          <div class="comment">
+            <div class="comment-meta">
+              <span class="comment-author">anon_lurker09</span>
+              <span class="comment-date">June 3rd, 2032 &nbsp;|&nbsp; 11:58 PM</span>
+            </div>
+            <div class="comment-body">
+              GBI thread is back up under a different title. Look it up.
+            </div>
+            <div class="comment-actions">
+              <button>Reply</button>
+              <button>Flag</button>
+            </div>
+          </div>
+
+          <div class="comment">
+            <div class="comment-meta">
+              <span class="comment-author">LarianTruth</span>
+              <span class="comment-date">June 4th, 2032 &nbsp;|&nbsp; 12:13 AM</span>
+            </div>
+            <div class="comment-body">
+              Nel went to New York willingly. I'd bet on it. She's smart enough to know when to move and when to stay quiet.
+            </div>
+            <div class="comment-actions">
+              <button>Reply</button>
+              <button>Flag</button>
+            </div>
+          </div>
+
+          <div class="comment">
+            <div class="comment-meta">
+              <span class="comment-author reply-author">Cur1ous_92</span>
+              <span class="comment-date">June 4th, 2032 &nbsp;|&nbsp; 12:31 AM</span>
+            </div>
+            <div class="comment-body">
+              <span class="mention">@LarianTruth</span> — smart enough, yes. But smart enough to go quiet this long? That's not Nel. Something else is going on.
+            </div>
+            <div class="comment-actions">
+              <button>Reply</button>
+              <button>Flag</button>
+            </div>
+          </div>
+
+        </div>
+        <!-- /comments -->
+
+      </div>
+      <!-- /article-body -->
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="sidebar-block">
+        <h4>Entry Stats</h4>
+        <div class="sidebar-stat">
+          <span class="label">Status</span>
+          <span class="value live"><span class="live-dot"></span> Active</span>
+        </div>
+        <div class="sidebar-stat">
+          <span class="label">Entry</span>
+          <span class="value">#044</span>
+        </div>
+        <div class="sidebar-stat">
+          <span class="label">Published</span>
+          <span class="value">Jun 3, 2032</span>
+        </div>
+        <div class="sidebar-stat">
+          <span class="label">Comments</span>
+          <span class="value">14</span>
+        </div>
+        <div class="sidebar-stat">
+          <span class="label">Category</span>
+          <span class="value">OSINT / Media</span>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <h4>Tags</h4>
+        <div class="sidebar-tag-list">
+          <span class="sidebar-tag">Flux</span>
+          <span class="sidebar-tag">After Dark Stories</span>
+          <span class="sidebar-tag">West Laria</span>
+          <span class="sidebar-tag">Krutarsk</span>
+          <span class="sidebar-tag">Nel</span>
+          <span class="sidebar-tag">Andy Collins</span>
+          <span class="sidebar-tag">OSINT</span>
+          <span class="sidebar-tag">Disappearances</span>
+          <span class="sidebar-tag">GBI</span>
+          <span class="sidebar-tag">Operative</span>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <h4>Related Entries</h4>
+
+        <div class="related-entry">
+          <div class="re-title">The Counselors That Vanished: A Three-Year Retrospective</div>
+          <div class="re-meta">Entry 12 &nbsp;·&nbsp; OSINT</div>
+        </div>
+        <div class="related-entry">
+          <div class="re-title">Krutarsk and the Two Hundred Thousand: What the News Got Wrong</div>
+          <div class="re-meta">Entry 29 &nbsp;·&nbsp; Investigation</div>
+        </div>
+        <div class="related-entry">
+          <div class="re-title">West Larian Special Forces: The Units That Don't Exist</div>
+          <div class="re-meta">Entry 37 &nbsp;·&nbsp; Government</div>
+        </div>
+        <div class="related-entry">
+          <div class="re-title">r/GBI Mod Logs: A Pattern of Suppression?</div>
+          <div class="re-meta">Entry 41 &nbsp;·&nbsp; Platform Watch</div>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        The Larian Thread is an independent blog. All content is investigative opinion and does not constitute verified fact. We are not affiliated with any government body, media organization, or intelligence agency.
+      </div>
+
+    </aside>
+
+  </div>
+  <!-- /layout -->
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">THE LARIAN THREAD</div>
+      <div class="footer-tagline">Independent · Unfiltered · Unafraid</div>
+      <div class="footer-copy">© 2032 The Larian Thread. All rights reserved.</div>
+    </div>
+  </footer>
+
+</body>
+</html>

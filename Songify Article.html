@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Songify — Blood Contract: 40 Year Appreciation</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0e0e10;
+    --surface: #17171a;
+    --surface2: #1f1f24;
+    --border: #2a2a30;
+    --accent: #1db954;
+    --accent-dim: #158a3c;
+    --text: #e8e8ec;
+    --muted: #7a7a88;
+    --alert: #f59e0b;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    height: 56px;
+    background: #0a0a0c;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn-listen {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-listen:hover { background: #1ed760; }
+
+  /* BREAKING NEWS TICKER */
+  .ticker-wrap {
+    background: var(--alert);
+    color: #000;
+    font-size: 12px;
+    font-weight: 600;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 6px 0;
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 18s linear infinite;
+  }
+
+  .ticker-inner span {
+    margin-right: 80px;
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* LAYOUT */
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* CATEGORY TAG */
+  .tag {
+    display: inline-block;
+    background: var(--accent);
+    color: #000;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 18px;
+  }
+
+  /* HEADLINE */
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 5vw, 42px);
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  /* META */
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1db954, #158a3c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #000;
+    flex-shrink: 0;
+  }
+
+  .meta-text { font-size: 13px; }
+  .meta-author { font-weight: 600; color: var(--text); }
+  .meta-date { color: var(--muted); font-size: 12px; margin-top: 1px; }
+
+  .meta-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 10px;
+  }
+
+  .action-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 5px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .action-btn:hover { color: var(--text); border-color: #444; }
+
+  /* HERO CARD */
+  .hero-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 36px;
+  }
+
+  .hero-banner {
+    height: 180px;
+    background: linear-gradient(135deg, #0d2818 0%, #0a1a0e 40%, #111 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(29,185,84,0.18) 0%, transparent 70%);
+  }
+
+  .album-mock {
+    width: 100px;
+    height: 100px;
+    border-radius: 6px;
+    background: linear-gradient(145deg, #1a3a22, #0d1f12);
+    border: 1px solid rgba(29,185,84,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    position: relative;
+    z-index: 1;
+  }
+
+  .album-mock .vinyl {
+    font-size: 36px;
+    opacity: 0.85;
+  }
+
+  .album-mock .album-label {
+    font-size: 9px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-top: 6px;
+    text-transform: uppercase;
+  }
+
+  .hero-info {
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .hero-title { font-weight: 600; font-size: 15px; color: #fff; }
+  .hero-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .chart-badge {
+    background: linear-gradient(135deg, #1db954, #0d8a3c);
+    color: #000;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+  }
+
+  /* ARTICLE BODY */
+  .article-body p {
+    color: #c8c8d0;
+    margin-bottom: 20px;
+    font-size: 15.5px;
+    line-height: 1.75;
+  }
+
+  .article-body p:first-child::first-letter {
+    font-family: 'DM Serif Display', serif;
+    font-size: 52px;
+    float: left;
+    line-height: 0.85;
+    margin: 6px 10px 0 0;
+    color: var(--accent);
+  }
+
+  .pull-quote {
+    border-left: 3px solid var(--accent);
+    padding: 12px 20px;
+    margin: 28px 0;
+    background: var(--surface);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .pull-quote p {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px !important;
+    font-style: italic;
+    color: #fff !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+  }
+
+  .pull-quote p::first-letter { all: unset; }
+
+  /* STAT ROW */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 32px 0;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 36px 0;
+  }
+
+  /* POLL */
+  .poll-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 36px 0;
+  }
+
+  .poll-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .poll-question {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: #fff;
+    margin-bottom: 20px;
+    line-height: 1.35;
+  }
+
+  .poll-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .poll-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    text-align: left;
+    width: 100%;
+  }
+
+  .poll-option:hover {
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .poll-option.selected {
+    border-color: var(--accent);
+    background: rgba(29,185,84,0.08);
+  }
+
+  .poll-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  .poll-option.selected .poll-dot {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+
+  .poll-meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+
+  /* SIDE NEWS */
+  .side-news {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--alert);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    margin: 36px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .news-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .news-tag {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--alert);
+    margin-bottom: 4px;
+  }
+
+  .news-text {
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .news-link {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .news-link:hover { text-decoration: underline; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .footer-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    color: var(--accent);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Songify</div>
+  <ul class="nav-links">
+    <li><a href="#">Charts</a></li>
+    <li><a href="#">News</a></li>
+    <li><a href="#">Reviews</a></li>
+    <li><a href="#">Community</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-listen">Open App</button>
+  </div>
+</nav>
+
+<!-- BREAKING TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span>⚖️ BREAKING: Artist S3vin sentencing commences May 1st — live court updates on Songify News</span>
+    <span>🎵 Blood Contract hits 4 decades on the West Laria Billboard — unprecedented in recorded history</span>
+    <span>⚖️ BREAKING: Artist S3vin sentencing commences May 1st — live court updates on Songify News</span>
+    <span>🎵 Blood Contract hits 4 decades on the West Laria Billboard — unprecedented in recorded history</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+  <span class="tag">Appreciation</span>
+
+  <h1>Blood Contract, 40 years on — one of the <em>greatest</em> tunes of the 21st century. Remembering the life of Darrenis Malkov.</h1>
+
+  <div class="meta">
+    <div class="avatar">S</div>
+    <div class="meta-text">
+      <div class="meta-author">Sov3reignX</div>
+      <div class="meta-date">April 26, 2032 · Community Post</div>
+    </div>
+    <div class="meta-actions">
+      <button class="action-btn">♥ Like</button>
+      <button class="action-btn">↗ Share</button>
+    </div>
+  </div>
+
+  <!-- HERO CARD -->
+  <div class="hero-card">
+    <div class="hero-banner">
+      <div class="album-mock">
+        <div class="vinyl">🩸</div>
+        <div class="album-label">1992</div>
+      </div>
+    </div>
+    <div class="hero-info">
+      <div>
+        <div class="hero-title">Blood Contract — Darrenis Malkov</div>
+        <div class="hero-sub">Released 1992 · West Laria · Singer-Songwriter</div>
+      </div>
+      <div class="chart-badge">#1 — 40 Years Running</div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-number">40</div>
+      <div class="stat-label">Years on Chart</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">#1</div>
+      <div class="stat-label">West Laria Billboard</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">∞</div>
+      <div class="stat-label">Legacy</div>
+    </div>
+  </div>
+
+  <!-- ARTICLE -->
+  <div class="article-body">
+    <p>Forty years. Four decades. No song in recorded chart history has done what Darrenis Malkov's <em>Blood Contract</em> has done to the West Laria Billboard. It arrived in 1992, quietly, from a singer-songwriter nobody had heard of, and it simply never left. Not for a week. Not for a month. Forty uninterrupted years at the top, and counting.</p>
+
+    <div class="pull-quote">
+      <p>"Never in recorded human history has a single track held a chart position for this long. Darrenis didn't just make a song. He made something permanent."</p>
+    </div>
+
+    <p>Darrenis Malkov was not an overnight success story in the conventional sense. By all accounts he was a struggling musician in his late twenties — no label, no real industry contacts, playing to small rooms in a city that wasn't paying attention. Then <em>Blood Contract</em> happened. And the world paid attention. It never stopped.</p>
+
+    <p>What made it untouchable? Critics have spent four decades trying to answer that. The composition itself is deceptively simple. The production is raw in the way only early nineties recordings can be. But there is something in it that resists easy explanation — a weight, a mood, something that sits with you after the song ends. Generations of listeners have called it different things. Everyone agrees it hits.</p>
+
+    <p>Malkov passed in 2019, never quite shaking the quiet, private nature he had carried since the beginning. He gave few interviews. He didn't chase the fame that chased him. He left behind one album, a handful of unreleased recordings, and <em>Blood Contract</em> — which, as of today, shows no sign of ever leaving that top spot.</p>
+
+    <p>Forty years. Here's to forty more.</p>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- POLL -->
+  <div class="poll-card">
+    <div class="poll-label">Community Poll</div>
+    <div class="poll-question">Will Blood Contract finally tank this decade?</div>
+    <div class="poll-options" id="pollOptions">
+      <button class="poll-option" onclick="selectPoll(this)">
+        <div class="poll-dot"></div> Yes — every streak ends eventually
+      </button>
+      <button class="poll-option" onclick="selectPoll(this)">
+        <div class="poll-dot"></div> No — it's permanent at this point
+      </button>
+    </div>
+    <div class="poll-meta">Cast your vote · Results visible after submission</div>
+  </div>
+
+  <!-- SIDE NEWS -->
+  <div class="side-news">
+    <div class="news-icon">⚖️</div>
+    <div>
+      <div class="news-tag">Side News</div>
+      <div class="news-text">Artist <strong>S3vin</strong>'s sentencing is set to commence on <strong>May 1st</strong>. Join Songify News for real-time updates from inside the court session.</div>
+      <a class="news-link">Follow live coverage →</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Songify</div>
+  <div>© 2032 Songify Inc. · All rights reserved</div>
+  <div>Terms · Privacy · Cookies</div>
+</footer>
+
+<script>
+  function selectPoll(el) {
+    document.querySelectorAll('.poll-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    document.querySelector('.poll-meta').textContent = 'Thanks for voting!';
+  }
+</script>
+
+</body>
+</html>

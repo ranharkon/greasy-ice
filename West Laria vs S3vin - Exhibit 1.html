@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Exhibit 1 — People v. S3vin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --paper: #f4efe3;
+      --paper-dark: #eae3cf;
+      --ink: #18140f;
+      --ink-mid: #3a3228;
+      --ink-light: #7a6f5e;
+      --red: #8b1a1a;
+      --rule: rgba(24,20,15,0.13);
+      --highlight: rgba(255,215,80,0.32);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { background: #252018; }
+
+    body {
+      background: #252018;
+      font-family: 'Courier Prime', monospace;
+      color: var(--ink);
+      padding: 48px 24px 96px;
+    }
+
+    /* ── DOCUMENT ── */
+    .document {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--paper);
+      position: relative;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.25), 0 12px 48px rgba(0,0,0,0.55), 4px 4px 0 rgba(0,0,0,0.1);
+    }
+
+    /* ruled lines */
+    .document::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        180deg,
+        transparent, transparent 27px,
+        rgba(24,20,15,0.055) 27px, rgba(24,20,15,0.055) 28px
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .doc-inner {
+      position: relative;
+      z-index: 1;
+      padding: 68px 76px 88px;
+    }
+
+    /* red margin */
+    .doc-inner::before {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0; left: 116px;
+      width: 1px;
+      background: rgba(139,26,26,0.28);
+    }
+
+    /* ── HEADER ── */
+    .doc-header {
+      text-align: center;
+      padding-bottom: 32px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 44px;
+    }
+
+    .court-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11.5px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--ink-mid);
+      margin-bottom: 10px;
+    }
+
+    .v-parties {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 27px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    .v-parties .versus {
+      font-weight: 300;
+      font-size: 20px;
+      font-style: italic;
+      display: block;
+      margin: 4px 0;
+      color: var(--ink-mid);
+    }
+
+    .case-meta {
+      margin-top: 12px;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--ink-light);
+    }
+
+    /* ── STAMP ── */
+    .stamp-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 32px 0 40px;
+    }
+
+    .stamp {
+      border: 3px solid var(--red);
+      padding: 12px 32px;
+      transform: rotate(-2deg);
+      display: inline-block;
+      position: relative;
+    }
+
+    .stamp::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(139,26,26,0.25);
+    }
+
+    .stamp-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--red);
+      text-align: center;
+      display: block;
+    }
+
+    .stamp-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 58px;
+      font-weight: 600;
+      color: var(--red);
+      line-height: 0.95;
+      text-align: center;
+      display: block;
+      letter-spacing: -0.03em;
+    }
+
+    .stamp-sub {
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--red);
+      text-align: center;
+      display: block;
+      margin-top: 3px;
+    }
+
+    /* ── META TABLE ── */
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 36px;
+      font-size: 12px;
+    }
+
+    .meta-table tr { border-bottom: 1px solid var(--rule); }
+    .meta-table tr:last-child { border-bottom: none; }
+
+    .meta-table td {
+      padding: 7px 0;
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    .meta-table td:first-child {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      width: 170px;
+      padding-top: 9px;
+    }
+
+    .meta-table td:last-child {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+
+    .rule { border: none; border-top: 1px solid var(--rule); margin: 32px 0; }
+
+    /* ── PROSE BLOCKS ── */
+    .preamble {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15.5px;
+      line-height: 1.9;
+      color: var(--ink-mid);
+      font-style: italic;
+      margin-bottom: 36px;
+    }
+
+    .preamble strong {
+      font-style: normal;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .analyst-box {
+      background: var(--paper-dark);
+      border-left: 3px solid var(--red);
+      padding: 22px 26px;
+      margin-bottom: 40px;
+    }
+
+    .analyst-head {
+      font-size: 9.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .analyst-box p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: var(--ink-mid);
+    }
+
+    /* ── LYRIC SHEET ── */
+    .lyric-sheet { margin-bottom: 44px; }
+
+    .lyric-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border: 1px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      padding: 14px 22px;
+    }
+
+    .lyric-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--ink);
+      font-style: italic;
+    }
+
+    .lyric-credits {
+      font-size: 10px;
+      letter-spacing: 0.09em;
+      color: var(--ink-light);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .evidence-tag {
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--red);
+      border: 1px solid var(--red);
+      padding: 5px 11px;
+    }
+
+    .lyric-body {
+      border: 1px solid var(--ink);
+      border-top: none;
+      padding: 40px 44px;
+      background: rgba(255,255,255,0.22);
+    }
+
+    .stanza { margin-bottom: 36px; }
+    .stanza:last-child { margin-bottom: 0; }
+
+    .stanza-label {
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .line {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17.5px;
+      line-height: 1.95;
+      font-weight: 300;
+      color: var(--ink);
+      display: block;
+      position: relative;
+    }
+
+    .line.flagged {
+      background: var(--highlight);
+      margin-left: -10px;
+      margin-right: -10px;
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+
+    .line.flagged::after {
+      content: '◄';
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 9px;
+      color: var(--red);
+    }
+
+    .stanza-rule {
+      border: none;
+      border-top: 1px dashed var(--rule);
+      margin: 36px 0;
+    }
+
+    /* ── ANNOTATION ── */
+    .annotation-block {
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 2px solid var(--ink);
+    }
+
+    .annotation-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 28px;
+    }
+
+    .ann-entry {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 18px;
+      margin-bottom: 30px;
+      align-items: start;
+    }
+
+    .ann-n {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--red);
+      padding-top: 2px;
+    }
+
+    .ann-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: var(--ink-mid);
+    }
+
+    .ann-text em { font-style: italic; color: var(--ink); }
+    .ann-text strong { font-weight: 600; color: var(--red); }
+
+    /* ── DOC FOOTER ── */
+    .doc-footer {
+      margin-top: 60px;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .footer-meta {
+      font-size: 10px;
+      color: var(--ink-light);
+      letter-spacing: 0.08em;
+      line-height: 1.7;
+    }
+
+    .sig-wrap { text-align: right; }
+    .sig-line-el { width: 168px; border-top: 1px solid var(--ink); margin-bottom: 5px; margin-left: auto; }
+    .sig-label { font-size: 10px; color: var(--ink-light); letter-spacing: 0.08em; }
+
+    /* ── SIDE TAB ── */
+    .side-tab {
+      position: absolute;
+      right: 0; top: 140px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 8.5px;
+      letter-spacing: 0.18em;
+      padding: 7px 11px;
+      writing-mode: vertical-rl;
+      text-transform: uppercase;
+    }
+
+    /* ── WATERMARK ── */
+    .wm {
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) rotate(-33deg);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 100px;
+      font-weight: 600;
+      color: rgba(139,26,26,0.035);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      pointer-events: none;
+      white-space: nowrap;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="wm">Confidential</div>
+
+<div class="document">
+  <div class="side-tab">Prosecution · Exhibit 1</div>
+
+  <div class="doc-inner">
+
+    <!-- HEADER -->
+    <div class="doc-header">
+      <div class="court-name">Supreme Court of West Laria &nbsp;·&nbsp; Criminal Division</div>
+      <div class="v-parties">
+        The People of West Laria
+        <span class="versus">versus</span>
+        S3vin Aldric Mourne
+      </div>
+      <div class="case-meta">Case No. WL-CR-2031-04471 &nbsp;·&nbsp; Filed: September 3rd, 2031 &nbsp;·&nbsp; Presiding: Hon. C. Varell</div>
+    </div>
+
+    <!-- STAMP -->
+    <div class="stamp-wrap">
+      <div class="stamp">
+        <span class="stamp-eyebrow">Prosecution</span>
+        <span class="stamp-number">1</span>
+        <span class="stamp-sub">Exhibit</span>
+      </div>
+    </div>
+
+    <!-- META -->
+    <table class="meta-table">
+      <tr>
+        <td>Item Description</td>
+        <td>Original lyric manuscript — <em>"Garden"</em> (unreleased), attributed to defendant S3vin Aldric Mourne</td>
+      </tr>
+      <tr>
+        <td>Source</td>
+        <td>Recovered from defendant's residence, Flat 9, Orryn Building, Svartoli — August 14th, 2031</td>
+      </tr>
+      <tr>
+        <td>Recovered By</td>
+        <td>Det. Sergeant Priya Halcourt, West Larian Federal Investigation Bureau</td>
+      </tr>
+      <tr>
+        <td>Submitted By</td>
+        <td>Office of the Prosecuting Attorney — Counsel: Adv. T. Brennus</td>
+      </tr>
+      <tr>
+        <td>Relevance</td>
+        <td>Alleged pre-meditated knowledge of, and willing participation in, the coordinated disappearances of 193,322 minors across West Laria, February–August 2031</td>
+      </tr>
+    </table>
+
+    <hr class="rule"/>
+
+    <!-- PREAMBLE -->
+    <p class="preamble">
+      The following document constitutes <strong>Exhibit 1</strong> in the matter of <strong>The People of West Laria v. S3vin Aldric Mourne</strong>. The prosecution presents herein the complete and unedited lyric text of an unreleased composition recovered from the defendant's personal effects, alongside prosecutorial annotation identifying passages held to demonstrate foreknowledge of, and active complicity in, events materially connected to the disappearance of <strong>193,322 minors</strong> across West Laria in the year 2031. The defendant has characterised this work, in prior public statements, as <strong>"a meditation on impermanence and natural beauty."</strong> The prosecution invites the court to consider it otherwise.
+    </p>
+
+    <!-- ANALYST NOTE -->
+    <div class="analyst-box">
+      <span class="analyst-head">// Analyst Note — WLFIB Literary Evidence Unit</span>
+      <p>The composition titled <em>"Garden"</em> was recovered handwritten across three pages of a cloth-bound notebook seized during the search of the defendant's Svartoli residence on August 14th, 2031. Ink oxidation analysis places the manuscript's date of composition at approximately four to six weeks prior to the first confirmed disappearance event — a window the prosecution submits is not coincidental. Highlighted passages have been identified by counsel as warranting specific judicial attention. The defendant's public characterisation of the work as pure metaphor has been noted and is contested herein.</p>
+    </div>
+
+    <!-- LYRIC SHEET -->
+    <div class="lyric-sheet">
+
+      <div class="lyric-header">
+        <div>
+          <div class="lyric-title">"Garden"</div>
+          <div class="lyric-credits">S3vin Aldric Mourne &nbsp;·&nbsp; Unreleased &nbsp;·&nbsp; Recovered Manuscript &nbsp;·&nbsp; Est. January 2031</div>
+        </div>
+        <div class="evidence-tag">Evidence Copy</div>
+      </div>
+
+      <div class="lyric-body">
+
+        <div class="stanza">
+          <span class="stanza-label">Verse I &nbsp;[Bars 1–8]</span>
+          <span class="line">I have been tending this since long before the season turned,</span>
+          <span class="line">pressing seeds into the quiet ground that no one else discerned,</span>
+          <span class="line flagged">rows upon rows of them — each one soft, and breathing, unaware,</span>
+          <span class="line flagged">that the garden had been chosen for them long before they were there.</span>
+          <span class="line">They walked to me like rainfall to a field with open hands,</span>
+          <span class="line">and I gave them what was promised in the language no one understands —</span>
+          <span class="line flagged">a purpose wrapped in gentleness, a gentleness with no return,</span>
+          <span class="line">and every tender petal tilted toward the thing I chose to burn.</span>
+        </div>
+
+        <hr class="stanza-rule"/>
+
+        <div class="stanza">
+          <span class="stanza-label">Pre-Chorus &nbsp;[Bars 9–12]</span>
+          <span class="line flagged">Oh, the garden grows and grows and grows —</span>
+          <span class="line flagged">further than the eye of mercy goes.</span>
+          <span class="line">No one stops to ask what feeds the soil.</span>
+          <span class="line">No one counts the cost of all this beauty.</span>
+        </div>
+
+        <hr class="stanza-rule"/>
+
+        <div class="stanza">
+          <span class="stanza-label">Chorus &nbsp;[Bars 13–20]</span>
+          <span class="line">Come into the garden, love — the light in here is rare,</span>
+          <span class="line flagged">I made room for all of you, I always make room to spare,</span>
+          <span class="line">and the flowers here remember nothing of the world they wore —</span>
+          <span class="line flagged">they were planted for a purpose and they bloom forevermore.</span>
+          <span class="line">Don't reach back for what you came from, that was just a smaller sky,</span>
+          <span class="line flagged">I have handed you to something that will never let you die.</span>
+          <span class="line">Come into the garden, love —</span>
+          <span class="line">come into the garden.</span>
+        </div>
+
+        <hr class="stanza-rule"/>
+
+        <div class="stanza">
+          <span class="stanza-label">Verse II &nbsp;[Bars 21–28]</span>
+          <span class="line">The gardeners moved between them — they were fluent in the young,</span>
+          <span class="line flagged">they spoke the softest dialects of every worried tongue,</span>
+          <span class="line flagged">assigned to them by systems that were meant to be a cure —</span>
+          <span class="line flagged">and the ones who sent them knew it, and the ones who sent them knew.</span>
+          <span class="line">I watched from where I always watch, from just beyond the frame,</span>
+          <span class="line flagged">as the garden filled and filled and filled and no one came to claim —</span>
+          <span class="line flagged">two hundred thousand flowers, cut and lifted from the stem,</span>
+          <span class="line flagged">delivered to an extension that was always meant for them.</span>
+        </div>
+
+        <hr class="stanza-rule"/>
+
+        <div class="stanza">
+          <span class="stanza-label">Bridge &nbsp;[Bars 29–32]</span>
+          <span class="line">You will call it something ugly. You will call it something wrong.</span>
+          <span class="line">You have only ever stood outside and listened to the song —</span>
+          <span class="line flagged">but the song is just the surface of a garden without end,</span>
+          <span class="line flagged">and I am just the gardener. I tend what I was sent to tend.</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ANNOTATION -->
+    <div class="annotation-block">
+      <div class="annotation-heading">Prosecutorial Annotation — Flagged Passages</div>
+
+      <div class="ann-entry">
+        <div class="ann-n">[1]</div>
+        <div class="ann-text">
+          <em>"rows upon rows of them — each one soft, and breathing, unaware / that the garden had been chosen for them long before they were there"</em> — The prosecution submits that the word <em>unaware</em>, combined with the phrase <em>chosen for them long before</em>, constitutes evidence of <strong>premeditation and deliberate concealment from victims</strong>. The manuscript predates the first confirmed disappearance by four to six weeks. This is not metaphor; this is a timeline.
+        </div>
+      </div>
+
+      <div class="ann-entry">
+        <div class="ann-n">[2]</div>
+        <div class="ann-text">
+          <em>"The gardeners moved between them... assigned to them by systems that were meant to be a cure — and the ones who sent them knew it"</em> — A direct and specific reference to the <strong>15,421 school counselors</strong> confirmed to have facilitated disappearance events before their own coordinated resignations. The phrase <em>the ones who sent them knew</em> implies organisational knowledge extending beyond the counselors themselves — a network the prosecution intends to pursue through subsequent exhibits.
+        </div>
+      </div>
+
+      <div class="ann-entry">
+        <div class="ann-n">[3]</div>
+        <div class="ann-text">
+          <em>"two hundred thousand flowers, cut and lifted from the stem / delivered to an extension that was always meant for them"</em> — Written prior to any public disclosure of the scale of these events. The figure corresponds with <strong>disturbing proximity</strong> to the confirmed missing persons count of 193,322 as reported by the Svartoli Times, August 21st, 2031. The phrase <em>extension that was always meant for them</em> suggests the defendant possessed knowledge of a destination — a designation — for the disappeared.
+        </div>
+      </div>
+
+      <div class="ann-entry">
+        <div class="ann-n">[4]</div>
+        <div class="ann-text">
+          <em>"I am just the gardener. I tend what I was sent to tend."</em> — The prosecution draws the court's particular attention to the word <em>sent</em>. This is not the language of artistic expression. This is the language of <strong>instruction, of assignment, of a hierarchy</strong>. The defendant did not arrive at this act alone. The prosecution reserves the right to introduce further exhibits bearing on the identity of those who sent.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- DOC FOOTER -->
+    <div class="doc-footer">
+      <div class="footer-meta">
+        Case No. WL-CR-2031-04471<br>
+        Exhibit 1 of [ongoing]<br>
+        Supreme Court of West Laria · Criminal Division
+      </div>
+      <div class="sig-wrap">
+        <div class="sig-line-el"></div>
+        <div class="sig-label">Adv. T. Brennus &nbsp;·&nbsp; Prosecuting Counsel</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

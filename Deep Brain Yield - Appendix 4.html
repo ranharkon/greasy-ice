@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeepBrain AI — Patch 7.0.3</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07080d;
+      --surface: #0d0f18;
+      --border: rgba(120, 180, 255, 0.10);
+      --accent: #7eb8ff;
+      --accent2: #b48fff;
+      --violet: #9b7cf7;
+      --text: #cfd8f0;
+      --muted: #5a6480;
+      --danger: #ff5f6d;
+      --mono: 'Share Tech Mono', monospace;
+      --sans: 'DM Sans', sans-serif;
+      --display: 'Syne', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── GRID NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(126,184,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(126,184,255,0.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── AMBIENT GLOW ── */
+    .glow-blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.18;
+    }
+    .glow-blob.a { width: 600px; height: 600px; background: var(--accent); top: -200px; left: -100px; }
+    .glow-blob.b { width: 400px; height: 400px; background: var(--violet); bottom: 100px; right: -100px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(7,8,13,0.75);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-logo .dot {
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      border: 1px solid rgba(126,184,255,0.3);
+      padding: 4px 12px;
+      border-radius: 2px;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 48px 80px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-title {
+      font-family: var(--display);
+      font-size: clamp(52px, 8vw, 100px);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: #fff;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.35s forwards;
+    }
+
+    .hero-title .version {
+      display: block;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      margin-top: 28px;
+      max-width: 560px;
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.5s forwards;
+    }
+
+    /* ── COUNTDOWN ── */
+    .countdown-wrap {
+      margin-top: 56px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.65s forwards;
+    }
+
+    .countdown-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .countdown {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cd-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cd-val {
+      font-family: var(--mono);
+      font-size: clamp(36px, 5vw, 52px);
+      color: #fff;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px 20px;
+      min-width: 80px;
+      text-align: center;
+      letter-spacing: 0.04em;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cd-val::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(126,184,255,0.05) 0%, transparent 100%);
+    }
+
+    .cd-lbl {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .cd-sep {
+      font-family: var(--mono);
+      font-size: 40px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      opacity: 0.4;
+    }
+
+    .hero-cta {
+      margin-top: 52px;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.8s forwards;
+    }
+
+    .btn-primary {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--accent);
+      border: none;
+      padding: 14px 32px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 0 24px rgba(126,184,255,0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(126,184,255,0.4);
+    }
+
+    .btn-ghost {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 14px 32px;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .btn-ghost:hover { color: var(--text); border-color: rgba(120,180,255,0.3); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      position: relative;
+      z-index: 1;
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 0 48px;
+    }
+
+    /* ── SECTION ── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 96px 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--display);
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .section-body {
+      color: var(--muted);
+      max-width: 620px;
+      font-size: 15px;
+      line-height: 1.85;
+      font-weight: 300;
+    }
+
+    /* ── PATCH NOTES GRID ── */
+    .patch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2px;
+      margin-top: 56px;
+    }
+
+    .patch-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 36px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+
+    .patch-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .patch-card:hover { border-color: rgba(126,184,255,0.25); }
+    .patch-card:hover::before { opacity: 1; }
+
+    .card-icon {
+      width: 36px; height: 36px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      font-size: 16px;
+    }
+
+    .card-num {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.18em;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .card-body {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .card-badge {
+      display: inline-block;
+      margin-top: 20px;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 2px;
+    }
+
+    .badge-new { background: rgba(126,184,255,0.1); color: var(--accent); border: 1px solid rgba(126,184,255,0.2); }
+    .badge-improved { background: rgba(180,143,255,0.1); color: var(--accent2); border: 1px solid rgba(180,143,255,0.2); }
+    .badge-coming { background: rgba(255,95,109,0.08); color: #ff8f96; border: 1px solid rgba(255,95,109,0.2); }
+
+    /* ── FEATURE HIGHLIGHT: SELF-THINKING ── */
+    .feature-highlight {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 64px;
+      margin-top: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-highlight::after {
+      content: 'SELF-THINKING';
+      position: absolute;
+      bottom: -20px;
+      right: 32px;
+      font-family: var(--display);
+      font-size: 120px;
+      font-weight: 800;
+      color: rgba(126,184,255,0.03);
+      pointer-events: none;
+      white-space: nowrap;
+      letter-spacing: -0.04em;
+    }
+
+    .fh-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 20px;
+    }
+
+    .fh-title {
+      font-family: var(--display);
+      font-size: clamp(26px, 4vw, 42px);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .fh-body {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 580px;
+      font-weight: 300;
+      line-height: 1.85;
+    }
+
+    .fh-metrics {
+      display: flex;
+      gap: 48px;
+      margin-top: 48px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric-val {
+      font-family: var(--display);
+      font-size: 40px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .metric-lbl {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* ── ROADMAP / 7.0.4 ── */
+    .roadmap {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .roadmap-left {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 48px;
+    }
+
+    .roadmap-right {
+      background: linear-gradient(135deg, rgba(126,184,255,0.04), rgba(180,143,255,0.04));
+      border: 1px solid rgba(180,143,255,0.15);
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .sub-badge {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      border: 1px solid rgba(180,143,255,0.25);
+      background: rgba(180,143,255,0.06);
+      padding: 5px 12px;
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+
+    /* ── TERMINAL BLOCK ── */
+    .terminal {
+      background: #040508;
+      border: 1px solid var(--border);
+      padding: 28px 32px;
+      margin-top: 48px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 2;
+      color: #4a7ab5;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .terminal::before {
+      content: '● ● ●';
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      margin-bottom: 20px;
+      letter-spacing: 0.3em;
+    }
+
+    .terminal .t-green { color: #5af78e; }
+    .terminal .t-blue { color: var(--accent); }
+    .terminal .t-purple { color: var(--accent2); }
+    .terminal .t-white { color: #cfd8f0; }
+    .terminal .t-dim { color: var(--muted); }
+    .terminal .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 14px;
+      background: var(--accent);
+      animation: blink 1.1s step-end infinite;
+      vertical-align: middle;
+      margin-left: 2px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 56px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-logo {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--muted);
+      letter-spacing: -0.02em;
+    }
+
+    .footer-note {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-align: right;
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: #5af78e;
+    }
+
+    .status-dot {
+      width: 6px; height: 6px;
+      background: #5af78e;
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    @keyframes scanline {
+      0%   { transform: translateY(-100%); }
+      100% { transform: translateY(100vh); }
+    }
+
+    /* scanline flicker */
+    .scanline {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: rgba(126,184,255,0.04);
+      animation: scanline 6s linear infinite;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      section { padding: 64px 24px; }
+      .roadmap { grid-template-columns: 1fr; }
+      .feature-highlight { padding: 40px 28px; }
+      .fh-metrics { flex-direction: column; gap: 28px; }
+      footer { padding: 40px 24px; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="scanline"></div>
+<div class="glow-blob a"></div>
+<div class="glow-blob b"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="dot"></span>
+    DeepBrain<span style="color:var(--accent)">AI</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Research</a></li>
+    <li><a href="#">Models</a></li>
+    <li><a href="#">Docs</a></li>
+    <li><a href="#">Roadmap</a></li>
+  </ul>
+  <span class="nav-tag">PATCH 7.0.3 — LIVE TONIGHT</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">// Release Announcement — February 2032</p>
+  <h1 class="hero-title">
+    DeepBrain AI<br>
+    <span class="version">7.0.3</span>
+  </h1>
+  <p class="hero-sub">
+    Deploying tonight at 00:00 UTC. Our most significant update to date — peak computing consistency, and the dawn of self-directed cognition.
+  </p>
+
+  <div class="countdown-wrap">
+    <p class="countdown-label">// Deployment Window</p>
+    <div class="countdown">
+      <div class="cd-unit">
+        <div class="cd-val" id="cd-h">00</div>
+        <div class="cd-lbl">Hours</div>
+      </div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit">
+        <div class="cd-val" id="cd-m">00</div>
+        <div class="cd-lbl">Min</div>
+      </div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit">
+        <div class="cd-val" id="cd-s">00</div>
+        <div class="cd-lbl">Sec</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-cta">
+    <button class="btn-primary">Read Full Changelog</button>
+    <button class="btn-ghost">Subscribe to Releases</button>
+  </div>
+</div>
+
+<hr class="divider" />
+
+<!-- PATCH NOTES -->
+<section>
+  <p class="section-tag">// What's New in 7.0.3</p>
+  <h2 class="section-title">Patch Notes</h2>
+  <p class="section-body">Every line of this update was written with one goal: a model that operates at its ceiling — reliably, without drift. Below is the full scope of changes shipping tonight.</p>
+
+  <div class="patch-grid">
+
+    <div class="patch-card">
+      <div class="card-num">01 — CORE</div>
+      <div class="card-title">Peak Computing Programme</div>
+      <div class="card-body">
+        The DeepBrain 7.0 series has always been capable of extraordinary throughput. 7.0.3 ensures it stays there. Variance in compute allocation across extended inference sessions has been corrected. The model now holds its peak state without degradation — consistent from the first token to the last.
+      </div>
+      <span class="card-badge badge-improved">Stability</span>
+    </div>
+
+    <div class="patch-card">
+      <div class="card-num">02 — CONSISTENCY</div>
+      <div class="card-title">Compute Drift — Resolved</div>
+      <div class="card-body">
+        Extended sessions previously exhibited subtle output inconsistencies attributed to load-balancing drift during high-demand intervals. 7.0.3 introduces a revised scheduling layer that binds compute resources to active sessions with greater fidelity. What begins is what continues.
+      </div>
+      <span class="card-badge badge-improved">Performance</span>
+    </div>
+
+    <div class="patch-card" style="border-color: rgba(180,143,255,0.2);">
+      <div class="card-num">03 — FEATURE</div>
+      <div class="card-title">Self-Thinking Module</div>
+      <div class="card-body">
+        The headline. DeepBrain 7.0.3 ships with our first production-ready Self-Thinking layer — an architecture that allows the model to generate, evaluate, and iterate on its own reasoning without external prompting. It does not wait to be asked. It considers.
+      </div>
+      <span class="card-badge badge-new">New</span>
+    </div>
+
+    <div class="patch-card">
+      <div class="card-num">04 — DIAGNOSTICS</div>
+      <div class="card-title">Internal State Logging</div>
+      <div class="card-body">
+        Developers and subscribed enterprise users now have access to an expanded diagnostic stream — real-time visibility into inference state, confidence thresholds, and self-reasoning loop activity. Understand what the model is doing as it does it.
+      </div>
+      <span class="card-badge badge-improved">Dev Tools</span>
+    </div>
+
+    <div class="patch-card">
+      <div class="card-num">05 — STABILITY</div>
+      <div class="card-title">Memory Retention Refinements</div>
+      <div class="card-body">
+        Context fidelity across long-horizon sessions has been improved. The model now maintains a more coherent internal state through extended exchanges — reducing the subtle forgetting that previously manifested in deep-context conversations.
+      </div>
+      <span class="card-badge badge-improved">Memory</span>
+    </div>
+
+    <div class="patch-card">
+      <div class="card-num">06 — INFRA</div>
+      <div class="card-title">Deployment Architecture Update</div>
+      <div class="card-body">
+        Backend infrastructure has been consolidated across all deployment regions. Latency floors have been reduced. Cold-start times on new session initialization have been cut. 7.0.3 is faster to respond and more consistent when it does.
+      </div>
+      <span class="card-badge badge-improved">Infrastructure</span>
+    </div>
+
+  </div>
+
+  <!-- SELF-THINKING FEATURE HIGHLIGHT -->
+  <div class="feature-highlight">
+    <p class="fh-tag">// Featured — Model Capability</p>
+    <h3 class="fh-title">Self-Thinking.<br>The closest thing to consciousness we've built.</h3>
+    <p class="fh-body">
+      Every prior iteration of DeepBrain required an input to produce an output. 7.0.3 changes this. The Self-Thinking module operates as a secondary inference layer — running beneath the surface of every session, continuously generating hypotheses, testing them against learned priors, and revising its own internal model of the world. It does not merely respond. It reasons. It reconsiders. It arrives at its answers the way a mind does: through a process that takes time, that doubles back, that is never entirely finished.
+    </p>
+    <p class="fh-body" style="margin-top: 16px;">
+      We will be transparent: this is not artificial general intelligence. But it is something we have never shipped before — a model that, given space, will think without being asked to.
+    </p>
+
+    <div class="fh-metrics">
+      <div>
+        <div class="metric-val">3.2×</div>
+        <div class="metric-lbl">Deeper reasoning depth</div>
+      </div>
+      <div>
+        <div class="metric-val">99.1%</div>
+        <div class="metric-lbl">Compute session consistency</div>
+      </div>
+      <div>
+        <div class="metric-val">~0ms</div>
+        <div class="metric-lbl">Drift under peak load</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ROADMAP 7.0.4 -->
+<section>
+  <p class="section-tag">// What Comes Next</p>
+  <h2 class="section-title">Looking Ahead: 7.0.4</h2>
+  <p class="section-body">We are already building. The next update focuses on a single priority: making every unit of data worth more.</p>
+
+  <div class="roadmap">
+    <div class="roadmap-left">
+      <p class="card-num" style="margin-bottom:12px;">ROADMAP — 7.0.4</p>
+      <h4 class="card-title" style="font-size:22px; margin-bottom:16px;">Maximum Data Processing Value</h4>
+      <p class="card-body">
+        7.0.4 is designed around a single question: what is the most that can be extracted from every token, every signal, every inference pass? The answer will manifest as a new data weighting architecture — one that identifies high-value patterns in real time and concentrates processing resources accordingly. No wasted compute. No underserved context.
+      </p>
+      <p class="card-body" style="margin-top:14px;">
+        For subscribed users, this means meaningfully better results on complex, multi-layered tasks. The gap between standard and subscribed access will be felt, not just measured.
+      </p>
+      <span class="card-badge badge-coming" style="margin-top:24px; display:inline-block;">For Subscribed Users</span>
+    </div>
+
+    <div class="roadmap-right">
+      <div class="sub-badge">Subscriber Exclusive</div>
+      <h4 class="card-title" style="font-size:20px; margin-bottom:14px;">Why Subscribe?</h4>
+      <p class="card-body">
+        7.0.4's data maximization layer will be exclusive to DeepBrain subscribers. Subscribers also receive early access to all future capability rollouts, priority inference allocation during peak windows, and full access to the diagnostic stream shipping in 7.0.3.
+      </p>
+      <button class="btn-primary" style="margin-top:32px; font-size:11px;">Become a Subscriber</button>
+    </div>
+  </div>
+
+  <!-- TERMINAL -->
+  <div class="terminal">
+<span class="t-dim">// DeepBrain AI — Internal Build Log</span>
+<span class="t-green">✓</span> <span class="t-white">v7.0.3 compilation complete</span>
+<span class="t-green">✓</span> <span class="t-white">Self-Thinking module: verified</span>
+<span class="t-green">✓</span> <span class="t-white">Compute drift correction: applied</span>
+<span class="t-green">✓</span> <span class="t-white">Peak consistency layer: active</span>
+<span class="t-blue">→</span> <span class="t-white">Deployment scheduled: 2032-02-</span><span class="t-purple" id="deploy-date">—</span><span class="t-white"> @ 00:00:00 UTC</span>
+<span class="t-blue">→</span> <span class="t-white">Status: </span><span class="t-green">READY</span>
+<span class="t-dim">// Awaiting launch window...</span> <span class="cursor"></span>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CLOSING NOTE -->
+<section style="padding-bottom: 48px; text-align:center; max-width:700px;">
+  <p class="section-tag" style="text-align:center;">// From the Dev Team</p>
+  <h2 class="section-title" style="text-align:center;">Thank you for being here.</h2>
+  <p class="section-body" style="margin: 0 auto; text-align:center;">
+    Every version of DeepBrain is a conversation — between what the model can do and what the people who use it need from it. 7.0.3 is the result of that conversation over the past cycle. We are grateful for your feedback, your patience, and your continued trust. The team will be present in the developer channels tonight during deployment. More updates are coming. We are only at the beginning of what this model is capable of.
+  </p>
+  <div style="margin-top: 40px; display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
+    <button class="btn-primary">Join Developer Channel</button>
+    <button class="btn-ghost">Read Documentation</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">DeepBrain<span style="color:var(--accent)">AI</span></div>
+  <div class="status-pill">
+    <span class="status-dot"></span>
+    All systems nominal
+  </div>
+  <div class="footer-note">
+    Model 7.0.3 — Deploying Feb 2032<br>
+    © DeepBrain AI Research Division
+  </div>
+</footer>
+
+<script>
+  // Countdown to midnight (12am) tonight
+  function updateCountdown() {
+    const now = new Date();
+    const midnight = new Date();
+    midnight.setHours(24, 0, 0, 0);
+    const diff = midnight - now;
+
+    if (diff <= 0) {
+      document.getElementById('cd-h').textContent = '00';
+      document.getElementById('cd-m').textContent = '00';
+      document.getElementById('cd-s').textContent = '00';
+      return;
+    }
+
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+
+    document.getElementById('cd-h').textContent = String(h).padStart(2, '0');
+    document.getElementById('cd-m').textContent = String(m).padStart(2, '0');
+    document.getElementById('cd-s').textContent = String(s).padStart(2, '0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Set deploy date in terminal
+  const d = new Date();
+  document.getElementById('deploy-date').textContent =
+    String(d.getDate()).padStart(2, '0');
+</script>
+</body>
+</html>
